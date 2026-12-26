@@ -92,11 +92,7 @@ async fn profile_updates_validate_input_and_unique_emails(app: Application) -> l
     app.put("/profile")
         .acting_as(&user)
         .from("/profile")
-        .form([
-            ("name", ""),
-            ("email", "taken@example.com"),
-            ("phone", "not-a-phone"),
-        ])
+        .form([("name", ""), ("email", "taken@example.com"), ("phone", "not-a-phone")])
         .await
         .assert_redirect_back_with_errors(&["name", "email", "phone"]);
 

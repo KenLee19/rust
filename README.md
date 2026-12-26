@@ -10,6 +10,17 @@ Padel court booking and club management system built with Laravel for Rust, Post
 - Customer layout with dashboard and profile management.
 - Admin layout with a role-aware overview; staff can view operations, while admin-only capabilities are gated by policy.
 
+## Phase 2: Venue & Court
+
+- Venue CRUD with slug, address, contact, timezone, and active status.
+- Court CRUD with venue assignment, unique codes, hourly prices, and `active`/`inactive`/`maintenance` status.
+- Court photo uploads stored on the public disk and served from `/storage`, with delete cleanup.
+- Shared facility catalog linked to courts through a `court_facility` join table.
+- Weekly operating hours per venue, stored as minute-of-day windows per weekday.
+- Court closures for maintenance or events, stored as UTC timestamps parsed in the venue's timezone.
+- Pricing rules per court/day/time window with effective date ranges.
+- Admin console with real counts on the dashboard and live navigation for venues, courts, facilities, pricing, hours, and closures.
+
 ## Local setup
 
 1. Copy `.env.example` to `.env` and set `DATABASE_URL` for your PostgreSQL database.
@@ -53,10 +64,10 @@ npm run build
 
 - `src/app.rs` — application configuration, migrations, auth guard, middleware, and error rendering.
 - `src/routes/web.rs` — public, guest-only, authenticated, and admin route groups.
-- `src/http/handlers/` — auth, dashboard, profile, admin, and home handlers.
+- `src/http/handlers/` — auth, dashboard, profile, admin, and venue/court resource handlers (venues, courts, court photos, facilities, operating hours, closures, pricing rules).
 - `src/http/middleware/` — Inertia shared props and admin access middleware.
-- `src/models/user.rs` — `User` model, `Role` enum, factory, and `AdminPolicy`.
-- `database/migrations/` — schema migrations, including role and phone columns.
-- `database/seeders/` — idempotent demo account seeder.
+- `src/models/` — models with factories and policies: `User`, `Venue`, `Court`, `CourtImage`, `Facility`, `OperatingHour`, `CourtClosure`, and `PricingRule`.
+- `database/migrations/` — schema migrations, including role/phone columns and the venue/court tables.
+- `database/seeders/` — idempotent demo seeder covering accounts, one venue, courts, facilities, weekly hours, and base pricing rules.
 - `resources/js/` — Inertia pages, layouts, reusable components, types, and utilities.
-- `tests/` — feature tests for authentication, authorization, and profile management.
+- `tests/` — feature tests for authentication, authorization, profile management, and the Phase 2 venue/court modules.

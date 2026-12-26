@@ -36,8 +36,14 @@ async fn the_register_page_renders_for_guests(app: Application) {
 async fn authenticated_users_are_redirected_away_from_guest_pages(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
-    app.get("/login").acting_as(&user).await.assert_redirect_to("/dashboard");
-    app.get("/register").acting_as(&user).await.assert_redirect_to("/dashboard");
+    app.get("/login")
+        .acting_as(&user)
+        .await
+        .assert_redirect_to("/dashboard");
+    app.get("/register")
+        .acting_as(&user)
+        .await
+        .assert_redirect_to("/dashboard");
 
     Ok(())
 }

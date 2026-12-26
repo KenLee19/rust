@@ -1,5 +1,12 @@
 pub mod admin;
 pub mod auth;
+pub mod court_closures;
+pub mod court_images;
+pub mod courts;
 pub mod dashboard;
+pub mod facilities;
+pub mod operating_hours;
+pub mod pricing_rules;
 pub mod profile;
+pub mod venues;
 pub mod welcome;

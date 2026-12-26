@@ -10,11 +10,13 @@ import {
     ChartIcon,
     ClockIcon,
     CourtIcon,
+    FacilityIcon,
     HomeIcon,
     LogOutIcon,
     SettingsIcon,
     TagIcon,
     UsersIcon,
+    VenueIcon,
     WrenchIcon,
 } from '../components/icons';
 import { buttonClasses } from '../components/ui/Button';
@@ -50,10 +52,12 @@ const SECTIONS: AdminNavSection[] = [
     {
         title: 'Venue',
         items: [
-            { label: 'Courts', icon: CourtIcon, soon: true },
-            { label: 'Pricing', icon: TagIcon, soon: true },
-            { label: 'Operating hours', icon: ClockIcon, soon: true },
-            { label: 'Closures', icon: WrenchIcon, soon: true },
+            { label: 'Venues', icon: VenueIcon, href: '/admin/venues' },
+            { label: 'Courts', icon: CourtIcon, href: '/admin/courts' },
+            { label: 'Facilities', icon: FacilityIcon, href: '/admin/facilities' },
+            { label: 'Pricing', icon: TagIcon, href: '/admin/pricing-rules' },
+            { label: 'Operating hours', icon: ClockIcon, href: '/admin/operating-hours' },
+            { label: 'Closures', icon: WrenchIcon, href: '/admin/court-closures' },
         ],
     },
     {

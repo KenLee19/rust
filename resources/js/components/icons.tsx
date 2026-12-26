@@ -136,6 +136,24 @@ export function TagIcon(props: IconProps) {
     );
 }
 
+export function VenueIcon(props: IconProps) {
+    return (
+        <IconBase {...props}>
+            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+        </IconBase>
+    );
+}
+
+export function FacilityIcon(props: IconProps) {
+    return (
+        <IconBase {...props}>
+            <path d="M4 6h16M4 12h10M4 18h7" />
+            <path d="m17 15 2 2 3.5-3.5" />
+        </IconBase>
+    );
+}
+
 export function WrenchIcon(props: IconProps) {
     return (
         <IconBase {...props}>
