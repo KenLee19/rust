@@ -67,6 +67,46 @@ export function formatDateTime(value: string): string {
     return new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
+export function formatDateTimeInTimeZone(value: string, timeZone: string): string {
+    try {
+        return new Intl.DateTimeFormat('id-ID', {
+            timeZone,
+            dateStyle: 'medium',
+            timeStyle: 'short',
+        }).format(new Date(value));
+    } catch {
+        return formatDateTime(value);
+    }
+}
+
+export function formatTimeInTimeZone(value: string, timeZone: string): string {
+    try {
+        return new Intl.DateTimeFormat('id-ID', {
+            timeZone,
+            timeStyle: 'short',
+        }).format(new Date(value));
+    } catch {
+        return new Date(value).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+}
+
+export function todayInTimeZone(timeZone: string): string {
+    try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+        }).formatToParts(new Date());
+
+        const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value;
+
+        return `${part('year') ?? '1970'}-${part('month') ?? '01'}-${part('day') ?? '01'}`;
+    } catch {
+        return new Date().toISOString().slice(0, 10);
+    }
+}
+
 export function toDatetimeLocal(value: string): string {
     const date = new Date(value);
 

@@ -1,5 +1,6 @@
 pub mod admin;
 pub mod auth;
+pub mod booking;
 pub mod court_closures;
 pub mod court_images;
 pub mod courts;

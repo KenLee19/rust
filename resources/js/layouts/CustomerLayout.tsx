@@ -3,7 +3,15 @@ import type { ReactNode } from 'react';
 
 import { Brand } from '../components/Brand';
 import { FlashMessages } from '../components/FlashMessages';
-import { ArrowRightIcon, HomeIcon, LogOutIcon, ShieldIcon, UserIcon } from '../components/icons';
+import {
+    ArrowRightIcon,
+    CalendarIcon,
+    ClockIcon,
+    HomeIcon,
+    LogOutIcon,
+    ShieldIcon,
+    UserIcon,
+} from '../components/icons';
 import { buttonClasses } from '../components/ui/Button';
 import { cn, formatRole, initials } from '../lib/utils';
 import type { SharedProps } from '../types';
@@ -27,6 +35,13 @@ export function CustomerLayout({ children }: { children: ReactNode }) {
 
     const navItems: NavItem[] = [
         { label: 'Dashboard', href: '/dashboard', icon: HomeIcon, active: path === '/dashboard' },
+        {
+            label: 'Booking',
+            href: '/booking',
+            icon: CalendarIcon,
+            active: path === '/booking' || path.startsWith('/booking/'),
+        },
+        { label: 'My bookings', href: '/my-bookings', icon: ClockIcon, active: path === '/my-bookings' },
         { label: 'Profile', href: '/profile', icon: UserIcon, active: path === '/profile' },
     ];
 

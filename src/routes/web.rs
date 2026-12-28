@@ -3,8 +3,8 @@ use laravel::head::Head;
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    admin, auth, court_closures, court_images, courts, dashboard, facilities, operating_hours, pricing_rules, profile,
-    venues, welcome,
+    admin, auth, booking, court_closures, court_images, courts, dashboard, facilities, operating_hours, pricing_rules,
+    profile, venues, welcome,
 };
 use crate::http::middleware::ensure_admin_access;
 
@@ -34,6 +34,18 @@ pub fn routes(route: &mut Router) {
             .with_head(Head::new().title("Profile"));
         route.put("/profile", profile::update);
         route.post("/logout", auth::logout);
+
+        route
+            .get("/booking", booking::calendar)
+            .with_head(Head::new().title("Booking calendar"));
+        route.get("/booking/courts/{court}/availability", booking::availability);
+        route.post("/booking", booking::store);
+        route
+            .get("/booking/{booking}", booking::show)
+            .with_head(Head::new().title("Booking detail"));
+        route
+            .get("/my-bookings", booking::index)
+            .with_head(Head::new().title("My bookings"));
     });
 
     route
